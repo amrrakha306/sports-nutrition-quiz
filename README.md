@@ -25,9 +25,12 @@ npm run dev        # http://localhost:3000
    git remote add origin https://github.com/<USERNAME>/<REPO>.git
    git push -u origin main
    ```
-3. من الريبو: **Settings → Pages → Source = GitHub Actions**.
-4. الـworkflow بيبني الموقع تلقائيًا، واللينك بيبقى:
-   `https://<USERNAME>.github.io/<REPO>/`
+3. انشر الفرع `gh-pages` (فيه الموقع مبني جاهز) من **Settings → Pages → Source = Deploy from a branch → gh-pages / (root)**،
+   واللينك هيبقى: `https://<USERNAME>.github.io/<REPO>/`
+
+**لتشغيل النشر التلقائي بعد كل push** (اختياري): انسخ `deploy/github-actions-deploy.yml` إلى
+`.github/workflows/deploy.yml` من واجهة GitHub (Add file → Create new file)، وبعدها غيّر
+**Settings → Pages → Source** إلى **GitHub Actions**.
 
 > الـworkflow بيحدد مسار الموقع تلقائيًا من اسم الريبو (`NEXT_BASE_PATH`)، فمش محتاج تعدّل أي حاجة.
 
